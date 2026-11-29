@@ -1,0 +1,29 @@
+{
+  "schema": "adv.security-registry-candidates/v1",
+  "version": "1.0.2",
+  "state": "candidate",
+  "source_version": "ADV 1.0.1",
+  "platform": "linux/amd64",
+  "components": {
+    "postgres": {
+      "image": "docker.io/miki3421/ops-advanced-postgres:adv-102-security-20261129-amd64-r1@sha256:e0c4187e00433cca64245d0e7659dfe84fd6365f9f1b3d1c96ab9def16a969e4",
+      "recipe": "docker/postgres-sqlite-security/Dockerfile"
+    },
+    "nginx": {
+      "image": "docker.io/miki3421/ops-advanced-nginx:adv-102-security-20261129-amd64-r1@sha256:f02ae3892e010a107c96ccfc37268cf1e5b19637a361fef967446e61ed278485",
+      "recipe": "docker/nginx-libxml2-security/Dockerfile"
+    }
+  },
+  "verification": [
+    "PostgreSQL exact SQLite package delta and eight focused SQL controls/regressions.",
+    "Disposable physical data transition preserves PostgreSQL identity, tenant roles/rows, pgvector and access denial.",
+    "Nginx exact libxml2 source guards, installed package identity, unchanged public symbols, static HTTP and XSLT controls.",
+    "Read-only independent image/source review completed in standard mode."
+  ],
+  "limitations": [
+    "Not a deployed-image or operator acceptance receipt. Engine Lab rollout is separately tracked by Management.",
+    "Trixie DFSG source lacks thread and XML conformance fixtures: one confirmed fixture error in 508 runtest tests, zero leaks; conformance ran zero cases.",
+    "The malformed XML fixture is nondifferential on these builds; source and exact binary/package binding establish the halt-state correction."
+  ],
+  "evidence_collection": "artifacts/adv101-critical-20261129/"
+}

@@ -3,7 +3,7 @@ from pathlib import Path
 import json,os,secrets,subprocess,sys,time,uuid
 out=Path(sys.argv[1]);key=uuid.uuid4().hex[:12];owner='adv-perl-qualified-'+key
 volume='adv-perl-data-'+key;created=[]
-parent='localhost/adv-pg-parent:20261128-eece1d6ad720';candidate=os.environ.get('ADV_POSTGRES_CANDIDATE','localhost/adv-postgres:20261128-perl-u4')
+parent=os.environ.get('ADV_POSTGRES_PARENT','localhost/adv-pg-parent:20261128-eece1d6ad720');candidate=os.environ.get('ADV_POSTGRES_CANDIDATE','localhost/adv-postgres:20261128-perl-u4')
 report={'schema':'adv.postgres-retained-data-contract/v1','parent':parent,'candidate':candidate,'live_data_used':False}
 def cmd(args,stdin=None,ok=True,env=None,timeout=60):
  r=subprocess.run(['docker',*args],input=stdin,capture_output=True,text=True,env=env,timeout=timeout)
