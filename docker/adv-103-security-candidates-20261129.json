@@ -1,0 +1,24 @@
+{
+  "schema": "adv.security-registry-candidates/v1",
+  "version": "1.0.3",
+  "state": "candidate",
+  "source_version": "ADV 1.0.2",
+  "platform": "linux/amd64",
+  "components": {
+    "python_sys": {
+      "image": "docker.io/miki3421/ops-advanced-python:adv-103-security-20261129-amd64-r1@sha256:d27b6f97a835e12e1da262e13c23b04ff72d979d36ecbcf1a6d10974a13326ab",
+      "recipe": "docker/python-sys-libxml2-security/Dockerfile"
+    }
+  },
+  "verification": [
+    "Exact libxml2 package-only overlay; runtime configuration, interpreter, compiler, launcher, pip inventory and SQLite unchanged.",
+    "Eleven source/archive/virtualenv/marker cases; eight SQL controls; native XML and ABI checks.",
+    "Independent read-only standard-mode review passed; source fixture-suite limitations retained."
+  ],
+  "limitations": [
+    "Candidate publication is separate from hosted rollout and operator acceptance.",
+    "No qualification for unpatched predecessor libxml2.",
+    "Shared-library source guard proof, not a differential malformed-XML test."
+  ],
+  "evidence_collection": "artifacts/adv103-critical-20261129/"
+}
