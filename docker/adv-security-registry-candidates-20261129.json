@@ -1,0 +1,82 @@
+{
+  "schema": "adv.security-registry-candidates/v1",
+  "publication_date": "2026-11-29",
+  "publication_checked_at_utc": "2026-11-29T05:52:10Z",
+  "state": "published_candidates_only",
+  "source_commit": "9814c81fa3e4549f4df6aed8e2d903ae840036aa",
+  "registry": "Docker Hub miki3421",
+  "images": [
+    {
+      "component": "PostgreSQL",
+      "source_local_tag": "localhost/adv-postgres:20261128-perl-u4-gosu-go1.24.13",
+      "source_local_image_id": "sha256:7005f754d719088d33eb9867d04716fe1570c2d98d480db3378ef098f16adbc9",
+      "repository": "docker.io/miki3421/ops-advanced-postgres",
+      "repository_private": false,
+      "tag": "adv-100-security-20261128-amd64-r1",
+      "reference": "docker.io/miki3421/ops-advanced-postgres:adv-100-security-20261128-amd64-r1@sha256:7005f754d719088d33eb9867d04716fe1570c2d98d480db3378ef098f16adbc9",
+      "registry_manifest_digest": "sha256:7005f754d719088d33eb9867d04716fe1570c2d98d480db3378ef098f16adbc9",
+      "platform": "linux/amd64",
+      "critical_before_same_db": 16,
+      "critical_candidate_same_db": 3
+    },
+    {
+      "component": "Node.js",
+      "source_local_tag": "localhost/adv-node:20261128-linux-headers-192-3",
+      "source_local_image_id": "sha256:d302a8e769fc3febad1a2a0360d63fd39899dcf5aaff3234c5e3c5be55fa86d3",
+      "repository": "docker.io/miki3421/ops-advanced-nodejs",
+      "repository_private": false,
+      "tag": "adv-100-security-20261128-amd64-r1",
+      "reference": "docker.io/miki3421/ops-advanced-nodejs:adv-100-security-20261128-amd64-r1@sha256:d302a8e769fc3febad1a2a0360d63fd39899dcf5aaff3234c5e3c5be55fa86d3",
+      "registry_manifest_digest": "sha256:d302a8e769fc3febad1a2a0360d63fd39899dcf5aaff3234c5e3c5be55fa86d3",
+      "platform": "linux/amd64",
+      "critical_before_same_db": 20,
+      "critical_candidate_same_db": 18
+    },
+    {
+      "component": "SeaweedFS",
+      "source_local_tag": "localhost/adv-seaweed:20261128-brotli-1.2.1-r0",
+      "source_local_image_id": "sha256:4c1dbfca1a0ddcb20d5964733db487ca8f594db7cbbd19e587dd6290e73c0b14",
+      "repository": "docker.io/miki3421/ops-advanced-seaweedfs",
+      "repository_private": true,
+      "tag": "adv-100-security-20261128-amd64-r1",
+      "reference": "docker.io/miki3421/ops-advanced-seaweedfs:adv-100-security-20261128-amd64-r1@sha256:4c1dbfca1a0ddcb20d5964733db487ca8f594db7cbbd19e587dd6290e73c0b14",
+      "registry_manifest_digest": "sha256:4c1dbfca1a0ddcb20d5964733db487ca8f594db7cbbd19e587dd6290e73c0b14",
+      "platform": "linux/amd64",
+      "critical_before_same_db": 1,
+      "critical_candidate_same_db": 0
+    },
+    {
+      "component": "Kubegres",
+      "source_local_tag": "localhost/adv-kubegres:20261128-go1.24.13",
+      "source_local_image_id": "sha256:9fd9418faa5bad91ab6fa8908fa157eb111fb9e469fa308f90081ffc0c1f6d6c",
+      "repository": "docker.io/miki3421/ops-advanced-kubegres",
+      "repository_private": false,
+      "tag": "adv-100-security-20261128-amd64-r1",
+      "reference": "docker.io/miki3421/ops-advanced-kubegres:adv-100-security-20261128-amd64-r1@sha256:9fd9418faa5bad91ab6fa8908fa157eb111fb9e469fa308f90081ffc0c1f6d6c",
+      "registry_manifest_digest": "sha256:9fd9418faa5bad91ab6fa8908fa157eb111fb9e469fa308f90081ffc0c1f6d6c",
+      "platform": "linux/amd64",
+      "critical_before_same_db": 2,
+      "critical_candidate_same_db": 0
+    },
+    {
+      "component": "FerretDB",
+      "source_local_tag": "localhost/adv-ferretdb:20261128-go1.25.7-pgx5.13",
+      "source_local_image_id": "sha256:42ecdf87e12addd23f1bc15b240511fda12ae1af76d00ed2ee89e412c022bd2d",
+      "repository": "docker.io/miki3421/ops-advanced-ferretdb",
+      "repository_private": false,
+      "tag": "adv-100-security-20261128-amd64-r1",
+      "reference": "docker.io/miki3421/ops-advanced-ferretdb:adv-100-security-20261128-amd64-r1@sha256:42ecdf87e12addd23f1bc15b240511fda12ae1af76d00ed2ee89e412c022bd2d",
+      "registry_manifest_digest": "sha256:42ecdf87e12addd23f1bc15b240511fda12ae1af76d00ed2ee89e412c022bd2d",
+      "platform": "linux/amd64",
+      "critical_before_same_db": 4,
+      "critical_candidate_same_db": 0
+    }
+  ],
+  "registry_verification": "Docker Hub authenticated tag readback; each manifest digest and AMD64 platform matched pushed local image identity",
+  "same_trivy_db_critical_before": 43,
+  "same_trivy_db_critical_candidate": 21,
+  "current_engine_changed": false,
+  "current_atlas_decisions_changed": false,
+  "agent_rollout_qualified": false,
+  "private_repository_pull_requirement": "SeaweedFS requires authorized pull credentials on Agent/K3s path"
+}

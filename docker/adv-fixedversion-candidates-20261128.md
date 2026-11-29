@@ -4,8 +4,9 @@ At the 28 November 2026 ATLAS checkpoint, 31 Critical occurrences were marked
 as requiring action. The exact current scan reports provide a `FixedVersion`
 for 22 of them. Five local AMD64 image candidates cover all 22 occurrences.
 The other nine have no `FixedVersion` in the current Trivy evidence and need
-their separate exact-image applicability decisions. None of these candidates
-has been pushed to a registry or installed on an Engine.
+their separate exact-image applicability decisions. On 29 November the five
+AMD64 candidates were pushed under new, digest-verified Docker Hub tags. They
+have not been installed on an Engine.
 
 | Image | Candidate change | Critical raw before → candidate |
 | --- | --- | ---: |
@@ -38,7 +39,12 @@ standalone artifact collection under
 `artifacts/adv-critical-fork-20261128/`. Package archives, toolchains, runtime
 state, synthetic-test logs and credentials stay outside Git.
 
-Rolling out requires a registry identity and an ATLAS Agent capability for
-these component images, followed by exact-digest rescan and automatic
-reassessment. The currently deployed ADV images, data and ATLAS decisions
-remain unchanged by these local builds.
+The published digest-pinned references and repository visibility
+are in [adv-security-registry-candidates-20261129.json](adv-security-registry-candidates-20261129.json).
+SeaweedFS is in a private Docker Hub repository; its future Agent pull needs
+authorized registry credentials. PostgreSQL and Node.js use existing public
+repositories; Kubegres and FerretDB use newly created public repositories.
+
+Rolling out requires an ATLAS Agent capability for these component images,
+followed by exact-digest rescan and automatic reassessment. The currently
+deployed ADV images, data and ATLAS decisions remain unchanged by publication.
