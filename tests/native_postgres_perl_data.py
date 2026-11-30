@@ -22,7 +22,8 @@ def start(image,label):
   '-e','POSTGRES_PASSWORD','-e','POSTGRES_INITDB_ARGS=--encoding=UTF8 --locale=C',image],env=env)
  created.append(name);deadline=time.monotonic()+40
  while time.monotonic()<deadline:
-  if cmd(['exec',name,'pg_isready','-U','postgres'],ok=False,timeout=8).returncode==0:return name
+  if (cmd(['exec',name,'pg_isready','-U','postgres'],ok=False,timeout=8).returncode==0
+      and cmd(['exec',name,'cat','/proc/1/comm'],ok=False,timeout=8).stdout.strip()=='postgres'):return name
   time.sleep(.25)
  raise RuntimeError('Isolated database not ready: '+cmd(['logs',name],ok=False).stdout[-2500:])
 def state(name):

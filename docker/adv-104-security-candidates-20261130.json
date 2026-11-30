@@ -1,0 +1,50 @@
+{
+  "schema": "adv.security-registry-candidates/v1",
+  "version": "1.0.4",
+  "state": "candidate",
+  "source_version": "ADV1.0.3",
+  "platform": "linux/amd64",
+  "components": {
+    "ferretdb": {
+      "image": "docker.io/miki3421/ops-advanced-ferretdb:adv-104-security-20261130-amd64-r1@sha256:125f8c609632b6eeed5296c20adfc0b5b6b2ae6ef5fd86e3c89206966b0c0862",
+      "recipe": "docker/ferretdb-go126-security/Dockerfile"
+    },
+    "postgres": {
+      "image": "docker.io/miki3421/ops-advanced-postgres:adv-104-security-20261130-amd64-r1@sha256:95a955e34533d516f9757ee777a0687e99982a34f0af1f324b4f42a57cf87f03",
+      "recipe": "docker/postgres-go126-gosu-security/Dockerfile"
+    }
+  },
+  "toolchain": {
+    "version": "go1.26.11",
+    "archive_sha256": "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec"
+  },
+  "security_differential": {
+    "ferretdb": {
+      "critical_before": 0,
+      "critical_after": 0,
+      "high_before": 23,
+      "high_after": 0
+    },
+    "postgres": {
+      "critical_before": 3,
+      "critical_after": 3,
+      "high_before": 142,
+      "high_after": 119
+    },
+    "introduced_critical_high": 0,
+    "removed_high": 46,
+    "scanner": "Trivy0.76.2, identical current database digests preserved in qualification artifacts"
+  },
+  "qualification": [
+    "Exactly one executable changes per image; config, layer prefix, file ownership/modes and module versions/checksums preserved.",
+    "PostgreSQL physical-data identity, rows/roles, tenant isolation, pgvector and XML controls pass.",
+    "FerretDB predecessor seed and candidate retained-data Mongo checks pass.",
+    "Independent read-only standard-mode review executed normal root PostgreSQL/gosu startup and retained data checks."
+  ],
+  "limitations": [
+    "Local candidate qualification is distinct from hosted Agent rollout and operator acceptance.",
+    "Not full upstream suites, exhaustive MongoDB compatibility or TLS/load qualification.",
+    "Other High occurrences stay open; raw Critical source-backport matches remain distinct from applicability."
+  ],
+  "evidence_collection": "artifacts/adv-high-20261130/"
+}
