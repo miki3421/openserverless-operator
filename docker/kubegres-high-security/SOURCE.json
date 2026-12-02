@@ -1,0 +1,23 @@
+{
+  "source_repository": "https://github.com/reactive-tech/kubegres",
+  "source_tag": "v1.18",
+  "source_commit": "98ee74207a6e3ae8fa19eb0dc0cf3636fa81105a",
+  "platform": "linux/amd64",
+  "go_toolchain": "go1.26.11",
+  "go_archive_sha256": "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec",
+  "build_flags": [
+    "-p",
+    "4",
+    "-buildvcs=false",
+    "-mod=readonly"
+  ],
+  "CGO_ENABLED": "0",
+  "GOAMD64": "v1",
+  "manager_sha256": "527dabf2f32f861a96a413a655347cc4e5e314b482b0d00585d0e3d3ed4b689a",
+  "production_locks": {
+    "go.mod": "380cfe5cd96c9746667ba6a6139a75670077033ec4a08eb8c8b51b0dccd4e9e4",
+    "go.sum": "5bf0e49e83c4ca92c2a87dc4720edfd9136b2f4b4fb75491e483e9729a1b5517"
+  },
+  "base_image": "docker.io/miki3421/ops-advanced-kubegres:adv-100-security-20261128-amd64-r1@sha256:9fd9418faa5bad91ab6fa8908fa157eb111fb9e469fa308f90081ffc0c1f6d6c",
+  "qualification": "Only manager bytes change. Same-DB scan High36 to0, Critical0 to0. Independent source/module/image and bounded HTTP2/reconcile/PVC controls passed. Hosted Lab rollout requires a fresh verified Full K3s backup; Restore excluded."
+}
